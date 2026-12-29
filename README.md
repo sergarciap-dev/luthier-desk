@@ -1,36 +1,44 @@
-# 🎸 Luthier Desk - Dashboard de Gestión Operativa
+# 🎸 LuthierDesk — Panel de Gestión Operativa
 
-**Luthier Desk** es un panel de administración interactivo desarrollado en **React** y **Vite** para talleres de luthiería. La aplicación optimiza la gestión diaria permitiendo controlar inventarios, dar seguimiento a órdenes de servicio, emitir tickets de asistencia y visualizar estadísticas de rendimiento técnico desde una interfaz centralizada y segura.
+**LuthierDesk** es un panel de administración interactivo desarrollado con **React**, **Vite**, **Bootstrap** y **Supabase** para talleres de luthiería. Permite gestionar el inventario de guitarras en tiempo real, dar seguimiento a órdenes de venta, administrar tickets de soporte y visualizar métricas clave del negocio desde una interfaz moderna, limpia y adaptable a dispositivos móviles.
 
 ---
 
-## 🚀 Estructura del Proyecto e Interfaz
+## 🌐 Demo en Vivo
 
-La aplicación está construida de forma modular basándose en los siguientes componentes principales:
+👉 **[Ver aplicación desplegada en GitHub Pages](https://sergarciap-dev.github.io/luthier-desk/)**
 
-*   **🔑 Control de Acceso (`Login.jsx`):** Vista inicial que gestiona la autenticación y el ingreso seguro de los administradores o técnicos del taller.
-*   **📊 Panel Principal de Métricas (`StatsCards.jsx`):** Mapeo de indicadores clave de rendimiento (KPIs), tales como volumen de ingresos, servicios activos y estados de entrega rápida.
-*   **📋 Control de Inventario (`InventoryTable.jsx`):** Tabla interactiva para administrar existencias de insumos, herramientas y guitarras en stock.
-*   **🛠️ Gestión de Reparaciones (`OrdersTable.jsx`):** Trazabilidad y seguimiento del flujo de las órdenes de trabajo activas de los clientes.
-*   **🎫 Emisión de Soporte (`TicketsTable.jsx`):** Organización y atención de tickets asociados a solicitudes específicas, consultas o garantías.
-*   **🧭 Navegación Fluida (`Sidebar.jsx`):** Barra lateral de navegación que conecta dinámicamente las diferentes secciones del sistema de manera intuitiva.
+### Credenciales de demostración
+* **Correo:** `admin@luthierdesk.com`
+* **Contraseña:** `LuthierDemo2026`
+
+---
+
+## ✨ Características Principales
+
+* **🔑 Autenticación y Sesión Persistente (`Login.jsx`):** Acceso seguro mediante **Supabase Auth**.
+* **📊 Resumen y Métricas en Vivo (`StatsCards.jsx`):** Indicadores actualizados automáticamente (modelos de guitarras, unidades totales en stock y valor estimado del inventario en **USD**).
+* **📋 Control de Inventario (`InventoryTable.jsx`):** CRUD completo con modales para agregar y editar guitarras, control de stock y renderizado de imágenes con respaldo automático en SVG.
+* **📦 Órdenes de Venta (`OrdersTable.jsx`):** Seguimiento de pedidos con actualización de estado (*Pendiente* / *Completada*).
+* **🎫 Tickets de Soporte (`TicketsTable.jsx`):** Gestión de casos con etiquetas diferenciadas por prioridad (*Alta*, *Media*, *Baja*) y acción de cierre de caso.
+* **📱 Diseño Responsive (`Sidebar.jsx` & `luthier.css`):** Menú lateral adaptable que se apila en pantallas pequeñas, ocultamiento inteligente de columnas secundarias en móvil y tablas desplazables de forma fluida.
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-*   **Frontend:** React (componentes `.jsx`), HTML5, CSS3 / Tailwind CSS (estilos globales en `index.css` y de la app en `App.css`).
-*   **Herramienta de Construcción (Bundler):** Vite (configurado en `vite.config.js`).
-*   **Entorno de Configuración:** Variables de entorno seguras gestionadas a través de `.env.local` (para endpoints de API o integraciones).
-*   **Calidad de Código (Linter):** Oxlint (reglas definidas en `.oxlintrc.json`).
-*   **Control de Versiones:** Git & GitHub.
+* **Frontend:** React, JavaScript (ES6+), HTML5, CSS3
+* **UI / Estilos:** Bootstrap + hojas de estilo personalizadas (`index.css`, `luthier.css`)
+* **Backend / BaaS:** Supabase (PostgreSQL & Supabase Auth)
+* **Build Tool:** Vite
+* **Despliegue:** GitHub Pages + GitHub Actions
+* **Linter:** Oxlint
 
 ---
 
 ## 📦 Instalación y Configuración Local
 
-Sigue estos pasos para levantar el entorno de desarrollo en tu computadora:
-
-1. Clonar el repositorio:
+1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/sergarciap88/luthier-desk.git](https://github.com/sergarciap88/luthier-desk.git)
+   git clone [https://github.com/sergarciap-dev/luthier-desk.git](https://github.com/sergarciap-dev/luthier-desk.git)
+   cd luthier-desk
