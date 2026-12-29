@@ -13,10 +13,12 @@ export default function Login({ onLoginSuccess }) {
     setError(null);
 
     try {
-      const { data, error: authError } = await supabase.auth.signInWithPassword({
-        email: email,
-        password: password,
-      });
+      const { data, error: authError } = await supabase.auth.signInWithPassword(
+        {
+          email: email,
+          password: password,
+        },
+      );
 
       if (authError) throw authError;
       onLoginSuccess(data.session);
@@ -29,42 +31,85 @@ export default function Login({ onLoginSuccess }) {
 
   return (
     <div className="container-fluid p-0 min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden login-bg-container">
-      
       {/* Capa de oscurecimiento general sobre la imagen de fondo */}
-      <div className="position-absolute w-100 h-100 top-0 start-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.75)' }}></div>
+      <div
+        className="position-absolute w-100 h-100 top-0 start-0"
+        style={{ backgroundColor: "rgba(0, 0, 0, 0.72)" }}
+      ></div>
 
       {/* CONTENEDOR PRINCIPAL: Tarjeta de Cristal Centrada */}
-      <div className="position-relative p-5 text-center glass-portal-card animate__animated animate__fadeIn z-2" 
-           style={{ maxWidth: '440px', width: '90%' }}>
-        
+      <div
+        className="position-relative p-4 p-md-5 text-center glass-portal-card animate__animated animate__fadeIn z-2"
+        style={{
+          maxWidth: "440px",
+          width: "92%",
+          backgroundColor: "rgba(18, 18, 22, 0.85)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          border: "1px solid rgba(255, 255, 255, 0.14)",
+          borderRadius: "16px",
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.75)",
+        }}
+      >
         {/* Identidad de la Marca / Logo superior */}
         <div className="mb-4">
-          <div className="d-flex align-items-center justify-content-center gap-2 mb-2 opacity-75">
-            <div style={{ width: '6px', height: '6px', backgroundColor: '#e99401', borderRadius: '50%' }}></div>
-            <span className="text-uppercase tracking-widest fw-bold" style={{ fontSize: '0.65rem', color: '#888888' }}>
+          <div className="d-flex align-items-center justify-content-center gap-2 mb-2">
+            <div
+              style={{
+                width: "6px",
+                height: "6px",
+                backgroundColor: "#e99401",
+                borderRadius: "50%",
+              }}
+            ></div>
+            <span
+              className="text-uppercase tracking-widest fw-bold"
+              style={{
+                fontSize: "0.7rem",
+                color: "#d4d4d8",
+                letterSpacing: "0.12em",
+              }}
+            >
               Portal de Administración
             </span>
           </div>
-          <h2 className="fw-bold text-uppercase m-0 tracking-tight" style={{ color: '#ffffff', fontSize: '2.4rem' }}>
-            Luthier<span style={{ color: '#e99401' }}>Desk</span>
+          <h2
+            className="fw-bold text-uppercase m-0 tracking-tight"
+            style={{ color: "#ffffff", fontSize: "2.4rem" }}
+          >
+            Luthier<span style={{ color: "#e99401" }}>Desk</span>
           </h2>
-          <p className="small mt-1 m-0" style={{ color: '#555555' }}>Ingresa tus credenciales internas de acceso</p>
+          <p className="small mt-2 m-0" style={{ color: "#a1a1aa" }}>
+            Ingresa tus credenciales internas de acceso
+          </p>
         </div>
 
         {/* Banner de alerta de error estilizado */}
         {error && (
-          <div className="alert py-2.5 small mb-4 rounded-3 d-flex align-items-center border-0 text-start animate__animated animate__shakeX" 
-               style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', color: '#f87171', borderLeft: '3px solid #ef4444' }}>
+          <div
+            className="alert py-2 small mb-4 rounded-3 d-flex align-items-center border-0 text-start animate__animated animate__shakeX"
+            style={{
+              backgroundColor: "rgba(239, 68, 68, 0.15)",
+              color: "#fca5a5",
+              borderLeft: "3px solid #ef4444",
+            }}
+          >
             <span className="me-2">✕</span> {error}
           </div>
         )}
 
         {/* Formulario */}
         <form onSubmit={handleLogin} className="text-start">
-          
-          /* Input Email */
-          <div className="mb-3.5">
-            <label className="form-label d-flex justify-content-between text-uppercase tracking-widest fw-bold" style={{ fontSize: '0.65rem', color: '#777777' }}>
+          {/* Input Email */}
+          <div className="mb-3">
+            <label
+              className="form-label d-flex justify-content-between text-uppercase fw-bold"
+              style={{
+                fontSize: "0.7rem",
+                color: "#e4e4e7",
+                letterSpacing: "0.08em",
+              }}
+            >
               <span>Correo Electrónico</span>
             </label>
             <div className="position-relative">
@@ -75,13 +120,27 @@ export default function Login({ onLoginSuccess }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                style={{
+                  backgroundColor: "rgba(39, 39, 42, 0.85)",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.18)",
+                  padding: "0.7rem 0.9rem",
+                  borderRadius: "8px",
+                }}
               />
             </div>
           </div>
 
-          /* Input Password */
-          <div className="mb-4.5 mt-3">
-            <label className="form-label d-flex justify-content-between text-uppercase tracking-widest fw-bold" style={{ fontSize: '0.65rem', color: '#777777' }}>
+          {/* Input Password */}
+          <div className="mb-4 mt-3">
+            <label
+              className="form-label d-flex justify-content-between text-uppercase fw-bold"
+              style={{
+                fontSize: "0.7rem",
+                color: "#e4e4e7",
+                letterSpacing: "0.08em",
+              }}
+            >
               <span>Contraseña</span>
             </label>
             <div className="position-relative">
@@ -92,18 +151,35 @@ export default function Login({ onLoginSuccess }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                style={{
+                  backgroundColor: "rgba(39, 39, 42, 0.85)",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.18)",
+                  padding: "0.7rem 0.9rem",
+                  borderRadius: "8px",
+                }}
               />
             </div>
           </div>
 
-          /* Botón de envío Premium */
+          {/* Botón de envío Premium */}
           <button
             type="submit"
-            className="btn w-100 fw-bold text-uppercase py-2.5 rounded-3 btn-premium-center-submit mt-2"
+            className="btn w-100 fw-bold text-uppercase rounded-3 btn-premium-center-submit mt-2"
             disabled={loading}
+            style={{
+              backgroundColor: "#e99401",
+              color: "#111111",
+              padding: "0.75rem",
+              letterSpacing: "0.08em",
+              border: "none",
+            }}
           >
             {loading ? (
-              <div className="spinner-border spinner-border-sm text-dark" role="status"></div>
+              <div
+                className="spinner-border spinner-border-sm text-dark"
+                role="status"
+              ></div>
             ) : (
               "Iniciar Sesión"
             )}
@@ -111,10 +187,15 @@ export default function Login({ onLoginSuccess }) {
         </form>
 
         {/* Pie de página sutil integrado */}
-        <div className="mt-4 pt-3 border-top border-secondary border-opacity-10" style={{ color: '#444444', fontSize: '0.65rem' }}>
-          <span>&copy; {new Date().getFullYear()} LuthierDesk. Acceso restringido y cifrado.</span>
+        <div
+          className="mt-4 pt-3 border-top border-secondary border-opacity-25"
+          style={{ color: "#a1a1aa", fontSize: "0.7rem" }}
+        >
+          <span>
+            &copy; {new Date().getFullYear()} LuthierDesk. Acceso restringido y
+            cifrado.
+          </span>
         </div>
-
       </div>
     </div>
   );
