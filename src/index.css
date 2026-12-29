@@ -202,13 +202,14 @@ body,
 .inventory-panel img.inventory-guitar-thumb,
 img.inventory-guitar-thumb {
   display: block !important;
-  width: 56px !important;
-  height: 76px !important;
-  max-width: 56px !important;
-  max-height: 76px !important;
+  width: 58px !important;
+  height: 78px !important;
+  max-width: 58px !important;
+  max-height: 78px !important;
   object-fit: contain !important;
-  background-color: #ffffff !important;
-  mix-blend-mode: multiply !important;
+  background-color: rgba(24, 24, 27, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  mix-blend-mode: normal !important;
   border-radius: 8px !important;
   padding: 4px !important;
 }
