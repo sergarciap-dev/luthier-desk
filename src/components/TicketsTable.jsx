@@ -1,12 +1,13 @@
 import React from 'react';
+import "./luthier.css";
 
 export default function TicketsTable({ tickets, onResolverTicket }) {
     return (
-        <div className="table-responsive rounded-4 p-4 tickets-panel">
-            <h5 className="fw-bold text-uppercase mb-4 header-title-luthier">
-                Casos de Soporte Técnico
+        <div className="table-responsive ld-panel p-4">
+            <h5 className="fw-semibold mb-4">
+                Casos de soporte técnico
             </h5>
-            <table className="table table-hover align-middle m-0">
+            <table className="table table-hover ld-table align-middle m-0">
                 <thead>
                     <tr className="text-secondary border-bottom">
                         <th className="py-3 px-3">Cliente</th>
@@ -19,9 +20,9 @@ export default function TicketsTable({ tickets, onResolverTicket }) {
                 <tbody>
                     {tickets.map((ticket) => (
                         <tr key={ticket.id} className="border-bottom">
-                            <td className="py-3 px-3 fw-semibold text-white">{ticket.cliente}</td>
-                            <td className="py-3 text-warning">{ticket.asunto}</td>
-                            <td className="py-3 text-secondary small">{ticket.mensaje}</td>
+                            <td className="py-3 px-3 fw-semibold">{ticket.cliente}</td>
+                            <td className="py-3">{ticket.asunto}</td>
+                            <td className="py-3 small">{ticket.mensaje}</td>
                             <td className="py-3">
                                 <span className={`badge rounded-3 ${ticket.prioridad === 'Alta' ? 'bg-danger' : 'bg-secondary'}`}>
                                     {ticket.prioridad}
@@ -30,9 +31,9 @@ export default function TicketsTable({ tickets, onResolverTicket }) {
                             <td className="py-3 text-end px-3">
                                 <button 
                                     onClick={() => onResolverTicket(ticket.id)}
-                                    className="btn btn-sm btn-action-delete"
+                                    className="btn btn-sm ld-edit"
                                 >
-                                    Cerrar Caso
+                                    Cerrar caso
                                 </button>
                             </td>
                         </tr>
