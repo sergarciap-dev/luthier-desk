@@ -235,3 +235,14 @@ img.inventory-guitar-thumb {
   background-color: rgba(239, 68, 68, 0.12) !important;
   opacity: 1 !important;
 }
+
+/* ==========================================================================
+   CONTRASTE DE SUBTÍTULOS EN TARJETAS DE MÉTRICAS (StatsCards)
+   ========================================================================== */
+.glass-metric-card small,
+.glass-metric-card .text-muted,
+.glass-metric-card .text-secondary,
+.glass-metric-card [class*="opacity"] {
+  color: #cbd5e1 !important;
+  opacity: 0.85 !important;
+}
