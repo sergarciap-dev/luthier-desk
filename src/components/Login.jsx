@@ -229,7 +229,7 @@ export default function Login({ onLoginSuccess }) {
               <strong>Email:</strong> admin@luthierdesk.com
             </div>
             <div>
-              <strong>Clave:</strong> LuthierDemo2026!
+              <strong>Clave:</strong> LuthierDemo2026
             </div>
           </div>
         </div>
