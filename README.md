@@ -40,5 +40,30 @@
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone [https://github.com/sergarciap-dev/luthier-desk.git](https://github.com/sergarciap-dev/luthier-desk.git)
+   git clone https://github.com/sergarciap-dev/luthier-desk.git
    cd luthier-desk
+   ```
+
+2. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
+
+3. **Configurar variables de entorno:**
+   Crea un archivo `.env.local` en la raíz del proyecto con tus credenciales de Supabase:
+   ```env
+   VITE_SUPABASE_URL=tu_url_de_supabase
+   VITE_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
+   ```
+
+4. **Ejecutar en desarrollo:**
+   ```bash
+   npm run dev
+   ```
+
+---
+
+## 👤 Autor
+
+Desarrollado por **Sergio García Puente** — *Ingeniero en Informática*
+* **GitHub:** [@sergarciap-dev](https://github.com/sergarciap-dev)
