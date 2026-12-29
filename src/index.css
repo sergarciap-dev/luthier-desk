@@ -37,3 +37,33 @@
   background-color: #f59e0b !important;
   color: #09090b !important;
 }
+
+/* ==========================================================================
+  IMAGEN DE FONDO DEL LOGIN CON VIÑETA OSCURA
+   ========================================================================== */
+.login-bg-container {
+  position: relative !important;
+  background-color: #070707 !important;
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(233, 148, 1, 0.14) 0%,
+      rgba(7, 7, 7, 0.92) 72%
+    ),
+    url("https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?q=80&w=1600&auto=format&fit=crop") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Evita que el overlay tape por completo la guitarra */
+.login-bg-container > div:first-child {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-bg-container .glass-portal-card {
+  position: relative;
+  z-index: 2;
+}
