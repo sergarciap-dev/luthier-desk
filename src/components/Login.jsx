@@ -186,6 +186,54 @@ export default function Login({ onLoginSuccess }) {
           </button>
         </form>
 
+        {/* Credenciales de Demo */}
+        <div
+          className="mt-4 p-3 rounded-3 text-start"
+          style={{
+            backgroundColor: "rgba(233, 148, 1, 0.08)",
+            border: "1px solid rgba(233, 148, 1, 0.25)",
+          }}
+        >
+          <div className="d-flex justify-content-between align-items-center mb-1">
+            <span
+              className="text-uppercase fw-bold"
+              style={{
+                fontSize: "0.65rem",
+                color: "#e99401",
+                letterSpacing: "0.08em",
+              }}
+            >
+              Acceso Demo
+            </span>
+            <button
+              type="button"
+              className="btn btn-sm py-0 px-2 fw-bold"
+              style={{
+                fontSize: "0.65rem",
+                backgroundColor: "rgba(233, 148, 1, 0.2)",
+                color: "#fbbf24",
+                border: "1px solid rgba(233, 148, 1, 0.4)",
+              }}
+              onClick={() => {
+                setEmail("admin@luthierdesk.com");
+                setPassword("LuthierDemo2026!");
+              }}
+            >
+              Autocompletar
+            </button>
+          </div>
+          <div
+            style={{ fontSize: "0.75rem", color: "#e4e4e7", lineHeight: "1.5" }}
+          >
+            <div>
+              <strong>Email:</strong> admin@luthierdesk.com
+            </div>
+            <div>
+              <strong>Clave:</strong> LuthierDemo2026!
+            </div>
+          </div>
+        </div>
+
         {/* Pie de página sutil integrado */}
         <div
           className="mt-4 pt-3 border-top border-secondary border-opacity-25"
