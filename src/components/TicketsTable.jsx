@@ -1,5 +1,5 @@
 import React from "react";
-import "./luthier.css";
+
 const getPrioridadClass = (prioridad) => {
   const p = (prioridad || "").toLowerCase();
   if (p === "alta") return "bg-danger";
