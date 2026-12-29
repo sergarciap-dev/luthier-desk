@@ -216,7 +216,7 @@ export default function Login({ onLoginSuccess }) {
               }}
               onClick={() => {
                 setEmail("admin@luthierdesk.com");
-                setPassword("LuthierDemo2026!");
+                setPassword("LuthierDemo2026");
               }}
             >
               Autocompletar

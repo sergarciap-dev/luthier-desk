@@ -51,24 +51,24 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
     <div className="table-responsive rounded-4 p-4 inventory-panel">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h5 className="fw-bold text-uppercase m-0 header-title-luthier">
-          Live Stock Inventory
+          Inventario en Vivo
         </h5>
         <button
           onClick={handleAddClick}
           className="btn btn-sm fw-semibold px-3 py-2 btn-premium-center-submit"
         >
-          + Add New Guitar
+          + Agregar Guitarra
         </button>
       </div>
 
       <table className="table table-hover align-middle m-0">
         <thead>
           <tr className="text-secondary border-bottom">
-            <th className="py-3 px-3 th-img-col">Image</th>
-            <th className="py-3">Guitar Name</th>
-            <th className="py-3">Price (USD)</th>
-            <th className="py-3">Stock Units</th>
-            <th className="py-3 text-end px-3">Actions</th>
+            <th className="py-3 px-3 th-img-col">Imagen</th>
+            <th className="py-3">Modelo</th>
+            <th className="py-3">Precio (USD)</th>
+            <th className="py-3">Stock</th>
+            <th className="py-3 text-end px-3">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -96,7 +96,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                 <span
                   className={`badge px-2.5 py-1.5 rounded-3 ${guitarra.stock > 0 ? "bg-success" : "bg-danger"}`}
                 >
-                  {guitarra.stock || 0} units
+                  {guitarra.stock || 0} unid
                 </span>
               </td>
               <td className="py-3 text-end px-3">
@@ -104,13 +104,13 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   onClick={() => handleEditClick(guitarra)}
                   className="btn btn-sm me-2 btn-action-edit"
                 >
-                  Edit
+                  Editar
                 </button>
                 <button
                   onClick={() => onEliminar(guitarra.id)}
                   className="btn btn-sm btn-action-delete"
                 >
-                  Delete
+                  Eliminar
                 </button>
               </td>
             </tr>
@@ -135,7 +135,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   className="modal-title fw-bold text-uppercase"
                   style={{ color: "#e99401" }}
                 >
-                  {editingGuitar ? "Edit Guitar" : "Add New Guitar"}
+                  {editingGuitar ? "Edit Guitar" : "Agregar Nueva Guitarra"}
                 </h4>
                 <button
                   type="button"
@@ -191,7 +191,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   </div>
                   <div className="mb-3">
                     <label className="form-label small text-secondary text-uppercase fw-semibold">
-                      Image File Name
+                      Archivo de Imagen
                     </label>
                     <input
                       type="text"
@@ -206,7 +206,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   </div>
                   <div className="mb-1">
                     <label className="form-label small text-secondary text-uppercase fw-semibold">
-                      Description
+                      Descripción
                     </label>
                     <textarea
                       className="form-control"
@@ -228,13 +228,13 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                     onClick={() => setShowModal(false)}
                     className="btn btn-sm btn-outline-secondary px-3"
                   >
-                    Cancel
+                    Cancelar
                   </button>
                   <button
                     type="submit"
                     className="btn btn-sm fw-semibold px-4 btn-premium-center-submit"
                   >
-                    Save Changes
+                    Guardar Cambios
                   </button>
                 </div>
               </form>
