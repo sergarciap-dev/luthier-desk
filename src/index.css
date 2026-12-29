@@ -160,3 +160,77 @@ body,
   background-color: transparent !important;
   color: #ffffff !important;
 }
+
+/* Botones de acción visibles por defecto */
+.table button,
+.table .btn,
+.inventory-panel button,
+.orders-panel button,
+.tickets-panel button {
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  transition: all 0.2s ease;
+}
+
+.table button:hover,
+.table .btn:hover {
+  border-color: #e99401 !important;
+  color: #ffffff !important;
+  background-color: rgba(233, 148, 1, 0.18) !important;
+}
+
+/* Botones destructivos / eliminar */
+.btn-action-delete {
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  background-color: rgba(239, 68, 68, 0.1) !important;
+}
+
+.btn-action-delete:hover {
+  background-color: rgba(239, 68, 68, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   MINIATURAS COMPACTAS Y BOTONES VISIBLES EN INVENTARIO
+   ========================================================================== */
+.th-img-col {
+  width: 96px !important;
+}
+
+.inventory-panel img.inventory-guitar-thumb,
+img.inventory-guitar-thumb {
+  display: block !important;
+  width: 56px !important;
+  height: 76px !important;
+  max-width: 56px !important;
+  max-height: 76px !important;
+  object-fit: contain !important;
+  background-color: #ffffff !important;
+  mix-blend-mode: multiply !important;
+  border-radius: 8px !important;
+  padding: 4px !important;
+}
+
+/* Contraste por defecto en acciones de inventario (sin depender del hover) */
+.inventory-panel .btn-premium-center-submit {
+  background-color: #e99401 !important;
+  color: #09090b !important;
+  border: none !important;
+  opacity: 1 !important;
+}
+
+.inventory-panel .btn-action-edit {
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  opacity: 1 !important;
+}
+
+.inventory-panel .btn-action-delete {
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  background-color: rgba(239, 68, 68, 0.12) !important;
+  opacity: 1 !important;
+}
