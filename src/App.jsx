@@ -152,6 +152,12 @@ function App() {
     }
   };
 
+  // Agrega el nombre de la guitarra a cada orden
+  const ordenesConNombre = ordenes.map((o) => ({
+    ...o,
+    guitarras: { name: guitarras.find((g) => g.id === o.guitarra_id)?.name },
+  }));
+
   // --- RENDER CONDICIONAL SI NO HAY SESIÓN ---
   if (!session) {
     return <Login onLoginSuccess={(nuevaSesion) => setSession(nuevaSesion)} />;
@@ -164,73 +170,54 @@ function App() {
       <Sidebar currentView={view} setView={setView} onLogout={cerrarSesion} />
 
       {/* CONTENIDO PRINCIPAL */}
-      <main className="flex-grow-1 p-5" style={{ marginLeft: "280px" }}>
+      <main className="flex-grow-1 p-4 p-lg-5">
         {loading ? (
           <div className="d-flex justify-content-center align-items-center h-100 py-5">
-            <div className="spinner-border text-warning" role="status"></div>
+            <div className="spinner-border text-secondary" role="status"></div>
           </div>
         ) : (
           <>
             {view === "dashboard" && (
               <>
-                <header className="mb-5">
-                  <span
-                    className="text-uppercase tracking-widest fw-bold opacity-50"
-                    style={{ fontSize: "0.7rem", color: "#e99401" }}
-                  >
-                    Resumen
-                  </span>
-                  <h1
-                    className="fw-bold tracking-tight m-0 mt-1"
-                    style={{ fontSize: "2.4rem", letterSpacing: "-1px" }}
-                  >
-                    Métricas de Rendimiento
-                  </h1>
+                <header className="mb-4">
+                  <h1 className="h3 fw-semibold m-0">Resumen</h1>
                 </header>
 
                 <StatsCards guitarras={guitarras} />
 
-                {/* Caja de Estado Remodelada (Estilos controlados por index.css) */}
-                <div className="p-4 rounded-4 mt-4 glass-status-panel">
-                  <div className="d-flex align-items-center gap-2 mb-2">
-                    <div
-                      style={{
-                        width: "6px",
-                        height: "6px",
-                        backgroundColor: "#e99401",
-                        borderRadius: "50%",
-                      }}
-                    ></div>
-                    <h5
-                      className="fw-bold text-uppercase m-0 tracking-wider"
-                      style={{ fontSize: "0.8rem", color: "#e99401" }}
-                    >
-                      Estado del Sistema
-                    </h5>
+                <div className="row g-4">
+                  <div className="col-12 col-xl-6">
+                    <section className="ld-panel p-4 h-100">
+                      <h2 className="h6 fw-semibold mb-3">Órdenes recientes</h2>
+                      {ordenesConNombre.slice(0, 5).map((o) => (
+                        <div key={o.id} className="d-flex justify-content-between gap-3 py-2 border-top small">
+                          <span>#{String(o.id).padStart(3, "0")} · {o.cliente}</span>
+                          <span className="text-nowrap">${o.total} · {o.estado}</span>
+                        </div>
+                      ))}
+                      {ordenes.length === 0 && <p className="ld-muted m-0">No hay órdenes.</p>}
+                    </section>
                   </div>
-                  <p className="text-light opacity-50 small m-0">
-                    Conexión cifrada activa con el servicio de autenticación
-                    Supabase Auth.
-                  </p>
+                  <div className="col-12 col-xl-6">
+                    <section className="ld-panel p-4 h-100">
+                      <h2 className="h6 fw-semibold mb-3">Tickets abiertos</h2>
+                      {tickets.slice(0, 5).map((t) => (
+                        <div key={t.id} className="d-flex justify-content-between gap-3 py-2 border-top small">
+                          <span>{t.cliente} · {t.asunto}</span>
+                          <span>{t.prioridad}</span>
+                        </div>
+                      ))}
+                      {tickets.length === 0 && <p className="ld-muted m-0">No hay tickets abiertos.</p>}
+                    </section>
+                  </div>
                 </div>
               </>
             )}
 
             {view === "inventory" && (
               <>
-                <header className="mb-5">
-                  <span
-                    className="text-uppercase tracking-widest fw-bold opacity-50"
-                    style={{ fontSize: "0.7rem", color: "#e99401" }}
-                  >
-                    Gestión
-                  </span>
-                  <h1
-                    className="fw-bold tracking-tight m-0 mt-1"
-                    style={{ fontSize: "2.4rem", letterSpacing: "-1px" }}
-                  >
-                    Inventario de Productos
-                  </h1>
+                <header className="mb-4">
+                  <h1 className="h3 fw-semibold m-0">Inventario de guitarras</h1>
                 </header>
                 <InventoryTable
                   guitarras={guitarras}
@@ -242,22 +229,11 @@ function App() {
 
             {view === "orders" && (
               <>
-                <header className="mb-5">
-                  <span
-                    className="text-uppercase tracking-widest fw-bold opacity-50"
-                    style={{ fontSize: "0.7rem", color: "#e99401" }}
-                  >
-                    Finanzas
-                  </span>
-                  <h1
-                    className="fw-bold tracking-tight m-0 mt-1"
-                    style={{ fontSize: "2.4rem", letterSpacing: "-1px" }}
-                  >
-                    Órdenes de Venta
-                  </h1>
+                <header className="mb-4">
+                  <h1 className="h3 fw-semibold m-0">Órdenes de venta</h1>
                 </header>
                 <OrdersTable
-                  ordenes={ordenes}
+                  ordenes={ordenesConNombre}
                   onCambiarEstado={cambiarEstadoOrden}
                 />
               </>
@@ -265,19 +241,8 @@ function App() {
 
             {view === "tickets" && (
               <>
-                <header className="mb-5">
-                  <span
-                    className="text-uppercase tracking-widest fw-bold opacity-50"
-                    style={{ fontSize: "0.7rem", color: "#e99401" }}
-                  >
-                    Soporte
-                  </span>
-                  <h1
-                    className="fw-bold tracking-tight m-0 mt-1"
-                    style={{ fontSize: "2.4rem", letterSpacing: "-1px" }}
-                  >
-                    Tickets de Soporte
-                  </h1>
+                <header className="mb-4">
+                  <h1 className="h3 fw-semibold m-0">Tickets de soporte</h1>
                 </header>
                 <TicketsTable
                   tickets={tickets}

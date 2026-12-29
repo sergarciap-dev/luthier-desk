@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./luthier.css";
 
 export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
   // Estados para controlar el modal de agregar/editar
@@ -48,20 +49,20 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
   };
 
   return (
-    <div className="table-responsive rounded-4 p-4 inventory-panel">
+    <div className="table-responsive ld-panel p-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h5 className="fw-bold text-uppercase m-0 header-title-luthier">
-          Inventario en Vivo
+        <h5 className="fw-semibold m-0">
+          Inventario en vivo
         </h5>
         <button
           onClick={handleAddClick}
-          className="btn btn-sm fw-semibold px-3 py-2 btn-premium-center-submit"
+          className="btn ld-primary"
         >
-          + Agregar Guitarra
+          Agregar guitarra
         </button>
       </div>
 
-      <table className="table table-hover align-middle m-0">
+      <table className="table table-hover ld-table align-middle m-0">
         <thead>
           <tr className="text-secondary border-bottom">
             <th className="py-3 px-3 th-img-col">Imagen</th>
@@ -86,12 +87,12 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src =
-                      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='65' viewBox='0 0 50 65'><rect width='50' height='65' rx='6' fill='%2318181b'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='22'>🎸</text></svg>";
+                      "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='65' viewBox='0 0 50 65'><rect width='50' height='65' rx='6' fill='%23eceef1'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='22'>🎸</text></svg>";
                   }}
                 />
               </td>
-              <td className="py-3 fw-semibold text-white">{guitarra.name}</td>
-              <td className="py-3 text-secondary">${guitarra.price}</td>
+              <td className="py-3 fw-semibold">{guitarra.name}</td>
+              <td className="py-3">${guitarra.price}</td>
               <td className="py-3">
                 <span
                   className={`badge px-2.5 py-1.5 rounded-3 ${guitarra.stock > 0 ? "bg-success" : "bg-danger"}`}
@@ -102,13 +103,13 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
               <td className="py-3 text-end px-3">
                 <button
                   onClick={() => handleEditClick(guitarra)}
-                  className="btn btn-sm me-2 btn-action-edit"
+                  className="btn btn-sm me-2 ld-edit"
                 >
                   Editar
                 </button>
                 <button
                   onClick={() => onEliminar(guitarra.id)}
-                  className="btn btn-sm btn-action-delete"
+                  className="btn btn-sm ld-delete"
                 >
                   Eliminar
                 </button>
@@ -123,31 +124,30 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
         <div
           className="modal fade show d-block"
           tabIndex="-1"
-          style={{ backgroundColor: "rgba(0,0,0,0.7)", zIndex: 1050 }}
+          style={{ backgroundColor: "rgba(17,20,26,0.6)", zIndex: 1050 }}
         >
           <div
             className="modal-dialog modal-dialog-centered"
             style={{ maxWidth: "500px" }}
           >
-            <div className="modal-content">
+            <div className="modal-content ld-modal">
               <div className="modal-header">
                 <h4
-                  className="modal-title fw-bold text-uppercase"
-                  style={{ color: "#e99401" }}
+                  className="modal-title fw-semibold"
                 >
-                  {editingGuitar ? "Edit Guitar" : "Agregar Nueva Guitarra"}
+                  {editingGuitar ? "Editar guitarra" : "Agregar guitarra"}
                 </h4>
                 <button
                   type="button"
-                  className="btn-close btn-close-white"
+                  className="btn-close"
                   onClick={() => setShowModal(false)}
                 ></button>
               </div>
               <form onSubmit={handleSubmit}>
                 <div className="modal-body">
                   <div className="mb-3">
-                    <label className="form-label small text-secondary text-uppercase fw-semibold">
-                      Guitar Name
+                    <label className="form-label small fw-semibold">
+                      Modelo
                     </label>
                     <input
                       type="text"
@@ -161,8 +161,8 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   </div>
                   <div className="row mb-3">
                     <div className="col">
-                      <label className="form-label small text-secondary text-uppercase fw-semibold">
-                        Price (USD)
+                      <label className="form-label small fw-semibold">
+                        Precio (USD)
                       </label>
                       <input
                         type="number"
@@ -175,7 +175,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                       />
                     </div>
                     <div className="col">
-                      <label className="form-label small text-secondary text-uppercase fw-semibold">
+                      <label className="form-label small fw-semibold">
                         Stock
                       </label>
                       <input
@@ -190,8 +190,8 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                     </div>
                   </div>
                   <div className="mb-3">
-                    <label className="form-label small text-secondary text-uppercase fw-semibold">
-                      Archivo de Imagen
+                    <label className="form-label small fw-semibold">
+                      Archivo de imagen
                     </label>
                     <input
                       type="text"
@@ -205,7 +205,7 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                     />
                   </div>
                   <div className="mb-1">
-                    <label className="form-label small text-secondary text-uppercase fw-semibold">
+                    <label className="form-label small fw-semibold">
                       Descripción
                     </label>
                     <textarea
@@ -232,9 +232,9 @@ export default function InventoryTable({ guitarras, onEliminar, onGuardar }) {
                   </button>
                   <button
                     type="submit"
-                    className="btn btn-sm fw-semibold px-4 btn-premium-center-submit"
+                    className="btn ld-primary"
                   >
-                    Guardar Cambios
+                    Guardar cambios
                   </button>
                 </div>
               </form>

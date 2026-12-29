@@ -1,12 +1,13 @@
 import React from "react";
+import "./luthier.css";
 
 export default function OrdersTable({ ordenes, onCambiarEstado }) {
     return (
-        <div className="table-responsive rounded-4 p-4 orders-panel">
-            <h5 className="fw-bold text-uppercase mb-4 header-title-luthier">
-                Historial de Ventas
+        <div className="table-responsive ld-panel p-4">
+            <h5 className="fw-semibold mb-4">
+                Historial de ventas
             </h5>
-            <table className="table table-hover align-middle m-0">
+            <table className="table table-hover ld-table align-middle m-0">
                 <thead>
                     <tr className="text-secondary border-bottom">
                         <th className="py-3 px-3">ID Orden</th>
@@ -20,21 +21,21 @@ export default function OrdersTable({ ordenes, onCambiarEstado }) {
                 <tbody>
                     {ordenes.map((orden) => (
                         <tr key={orden.id} className="border-bottom">
-                            <td className="py-3 px-3 text-secondary">#00{orden.id}</td>
-                            <td className="py-3 fw-semibold text-white">{orden.cliente}</td>
-                            <td className="py-3 text-secondary">{orden.guitarras?.name || `ID: ${orden.guitarra_id}`}</td>
-                            <td className="py-3 text-success fw-bold">${orden.total}</td>
+                            <td className="py-3 px-3">#{String(orden.id).padStart(3, "0")}</td>
+                            <td className="py-3 fw-semibold">{orden.cliente}</td>
+                            <td className="py-3">{orden.guitarras?.name || `ID: ${orden.guitarra_id}`}</td>
+                            <td className="py-3 fw-bold">${orden.total}</td>
                             <td className="py-3">
-                                <span className={`badge rounded-3 px-2 py-1.5 ${orden.estado === 'Completado' ? 'bg-success' : 'bg-warning'}`}>
+                                <span className={`badge rounded-3 px-2 py-1.5 ${orden.estado === 'Completado' ? 'ld-ok' : 'ld-wait'}`}>
                                     {orden.estado}
                                 </span>
                             </td>
                             <td className="py-3 text-end px-3">
                                 <button 
                                     onClick={() => onCambiarEstado(orden.id, orden.estado === 'Pendiente' ? 'Completado' : 'Pendiente')}
-                                    className="btn btn-sm btn-action-edit"
+                                    className="btn btn-sm ld-edit"
                                 >
-                                    Alternar Estado
+                                    {orden.estado === 'Pendiente' ? 'Marcar completada' : 'Marcar pendiente'}
                                 </button>
                             </td>
                         </tr>

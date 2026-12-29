@@ -1,4 +1,5 @@
 import React from "react";
+import "./luthier.css";
 
 export default function StatsCards({ guitarras = [] }) {
   // Cálculos dinámicos basados en tus datos de guitarras
@@ -28,17 +29,16 @@ export default function StatsCards({ guitarras = [] }) {
     <div className="row g-4 mb-4 global-font-luthier">
       {/* 1. CARD: MODELOS DE GUITARRAS */}
       <div className="col-12 col-md-4">
-        <div className="p-4 h-100 glass-metric-card">
-          <div className="text-uppercase tracking-widest fw-bold opacity-50 mb-2 metric-card-title">
-            MODELOS DE GUITARRAS
+        <div className="p-4 h-100 ld-card">
+          <div className="mb-2 ld-muted">
+            Modelos de guitarras
           </div>
           <div className="d-flex align-items-baseline gap-2">
-            <span className="fs-1 fw-bold tracking-tight text-white">
+            <span className="fs-1 fw-bold tracking-tight">
               {totalModelos}
             </span>
           </div>
-          <div className="d-flex align-items-center gap-1.5 mt-2 text-success-luthier">
-            <span className="dot-indicator-success"></span>
+          <div className="d-flex align-items-center gap-1.5 mt-2 ld-muted">
             <span>En tienda</span>
           </div>
         </div>
@@ -46,19 +46,18 @@ export default function StatsCards({ guitarras = [] }) {
 
       {/* 2. CARD: STOCK TOTAL */}
       <div className="col-12 col-md-4">
-        <div className="p-4 h-100 glass-metric-card">
-          <div className="text-uppercase tracking-widest fw-bold opacity-50 mb-2 metric-card-title">
-            UNIDADES EN STOCK
+        <div className="p-4 h-100 ld-card">
+          <div className="mb-2 ld-muted">
+            Unidades en stock
           </div>
           <div className="d-flex align-items-baseline gap-2">
             <span
               className="fs-1 fw-bold tracking-tight"
-              style={{ color: "#e99401" }}
             >
               {totalStock}
             </span>
           </div>
-          <div className="text-muted mt-2 small-text-luthier">
+          <div className="mt-2 ld-muted">
             Unidades en bodega
           </div>
         </div>
@@ -66,16 +65,16 @@ export default function StatsCards({ guitarras = [] }) {
 
       {/* 3. CARD: VALOR TOTAL */}
       <div className="col-12 col-md-4">
-        <div className="p-4 h-100 glass-metric-card">
-          <div className="text-uppercase tracking-widest fw-bold opacity-50 mb-2 metric-card-title">
-            VALOR DEL INVENTARIO
+        <div className="p-4 h-100 ld-card">
+          <div className="mb-2 ld-muted">
+            Valor del inventario
           </div>
           <div className="d-flex align-items-baseline gap-2">
-            <span className="fs-1 fw-bold tracking-tight text-white">
+            <span className="fs-1 fw-bold tracking-tight">
               {formatearMoneda(valorInventario)}
             </span>
           </div>
-          <div className="text-muted mt-2 small-text-luthier">
+          <div className="mt-2 ld-muted">
             Estimado en USD
           </div>
         </div>

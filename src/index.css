@@ -1,248 +1,85 @@
-/* ==========================================================================
-   OVERRIDE FINAL - CONTRASTE DEL LOGIN (PLACEHOLDER, AUTOFILL Y BOTÓN)
-   ========================================================================== */
-.login-bg-container .glass-portal-card {
-  background-color: rgba(14, 14, 18, 0.9) !important;
-  border: 1px solid rgba(233, 148, 1, 0.28) !important;
-}
-
-.login-bg-container .luthier-input-premium,
-.login-bg-container .luthier-input-premium:focus {
-  background-color: #18181b !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-}
-
-.login-bg-container .luthier-input-premium::placeholder,
-.login-bg-container .luthier-input-premium::-webkit-input-placeholder {
-  color: #cbd5e1 !important;
-  opacity: 1 !important;
-}
-
-.login-bg-container .luthier-input-premium:-webkit-autofill,
-.login-bg-container .luthier-input-premium:-webkit-autofill:hover,
-.login-bg-container .luthier-input-premium:-webkit-autofill:focus {
-  -webkit-text-fill-color: #ffffff !important;
-  -webkit-box-shadow: 0 0 0 1000px #18181b inset !important;
-  transition: background-color 5000s ease-in-out 0s;
-}
-
-.login-bg-container .btn-premium-center-submit {
-  background-color: #e99401 !important;
-  color: #09090b !important;
-  border: none !important;
-}
-
-.login-bg-container .btn-premium-center-submit:hover {
-  background-color: #f59e0b !important;
-  color: #09090b !important;
-}
-
-/* ==========================================================================
-  IMAGEN DE FONDO DEL LOGIN CON VIÑETA OSCURA
-   ========================================================================== */
-.login-bg-container {
-  position: relative !important;
-  background-color: #070707 !important;
-  background-image:
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(233, 148, 1, 0.14) 0%,
-      rgba(7, 7, 7, 0.92) 72%
-    ),
-    url("https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?q=80&w=1600&auto=format&fit=crop") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Evita que el overlay tape por completo la guitarra */
-.login-bg-container > div:first-child {
-  background-color: rgba(0, 0, 0, 0.35) !important;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.login-bg-container .glass-portal-card {
-  position: relative;
-  z-index: 2;
-}
-
-/* ==========================================================================
-   DASHBOARD - TEMA OSCURO Y GLASSMORPHISM
-   ========================================================================== */
+/* LuthierDesk: estilos base */
 html,
 body,
 #root {
   margin: 0;
-  padding: 0;
   min-height: 100vh;
-  background-color: #050505 !important;
-  color: #ffffff !important;
-}
-
-.app-admin-container {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  background-color: #050505 !important;
-  background-image:
-    linear-gradient(to bottom, rgba(7, 7, 7, 0.88), rgba(0, 0, 0, 0.96)),
-    url("https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?q=80&w=1600&auto=format&fit=crop") !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-attachment: fixed !important;
-  color: #ffffff !important;
+  background: #f3f4f6;
+  color: #171b21;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
 }
-
-.sidebar-premium-container {
-  width: 280px;
-  height: 100vh;
-  background-color: #030303 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  position: fixed;
-  top: 0;
-  left: 0;
-  box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
-  z-index: 10;
+.app-admin-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
 }
-
-.sidebar-premium-container a,
-.text-nav-inactive,
-.custom-nav-btn {
-  color: #a1a1aa !important;
-  text-decoration: none !important;
+.app-admin-container > main {
+  min-width: 0;
 }
-
-.custom-nav-btn:hover {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  color: #e99401 !important;
-}
-
-.active-luthier-card {
-  background: rgba(233, 148, 1, 0.12) !important;
-  border: 1px solid rgba(233, 148, 1, 0.35) !important;
-  color: #ffffff !important;
-}
-
-.btn-logout-luthier {
-  background-color: transparent !important;
-  border: 1px solid rgba(239, 68, 68, 0.35) !important;
-  color: #f87171 !important;
-}
-
-.btn-logout-luthier:hover {
-  background-color: rgba(239, 68, 68, 0.12) !important;
-  border-color: #ef4444 !important;
-  color: #ef4444 !important;
-}
-
-.glass-metric-card,
-.glass-status-panel,
-.p-4,
-.rounded-4,
-.table-responsive {
-  background: rgba(15, 15, 18, 0.72) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-}
-
-.table,
-.table thead th,
-.table tbody tr,
-.table tbody td {
-  background-color: transparent !important;
-  color: #ffffff !important;
-}
-
-/* Botones de acción visibles por defecto */
-.table button,
-.table .btn,
-.inventory-panel button,
-.orders-panel button,
-.tickets-panel button {
-  color: #e4e4e7 !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  transition: all 0.2s ease;
-}
-
-.table button:hover,
-.table .btn:hover {
-  border-color: #e99401 !important;
-  color: #ffffff !important;
-  background-color: rgba(233, 148, 1, 0.18) !important;
-}
-
-/* Botones destructivos / eliminar */
-.btn-action-delete {
-  color: #fca5a5 !important;
-  border-color: rgba(239, 68, 68, 0.45) !important;
-  background-color: rgba(239, 68, 68, 0.1) !important;
-}
-
-.btn-action-delete:hover {
-  background-color: rgba(239, 68, 68, 0.25) !important;
-  color: #ffffff !important;
-}
-
-/* ==========================================================================
-   MINIATURAS COMPACTAS Y BOTONES VISIBLES EN INVENTARIO
-   ========================================================================== */
 .th-img-col {
-  width: 96px !important;
+  width: 96px;
 }
-
-.inventory-panel img.inventory-guitar-thumb,
 img.inventory-guitar-thumb {
-  display: block !important;
-  width: 58px !important;
-  height: 78px !important;
-  max-width: 58px !important;
-  max-height: 78px !important;
-  object-fit: contain !important;
-  background-color: rgba(24, 24, 27, 0.92) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  mix-blend-mode: normal !important;
-  border-radius: 8px !important;
-  padding: 4px !important;
-}
-
-/* Contraste por defecto en acciones de inventario (sin depender del hover) */
-.inventory-panel .btn-premium-center-submit {
-  background-color: #e99401 !important;
-  color: #09090b !important;
-  border: none !important;
-  opacity: 1 !important;
-}
-
-.inventory-panel .btn-action-edit {
-  color: #e4e4e7 !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  opacity: 1 !important;
-}
-
-.inventory-panel .btn-action-delete {
-  color: #fca5a5 !important;
-  border: 1px solid rgba(239, 68, 68, 0.45) !important;
-  background-color: rgba(239, 68, 68, 0.12) !important;
-  opacity: 1 !important;
+  width: 58px;
+  height: 78px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid #e2e5e9;
+  padding: 4px;
 }
 
 /* ==========================================================================
-   CONTRASTE DE SUBTÍTULOS EN TARJETAS DE MÉTRICAS (StatsCards)
+   RESPONSIVE MÓVIL / TABLET
    ========================================================================== */
-.glass-metric-card small,
-.glass-metric-card .text-muted,
-.glass-metric-card .text-secondary,
-.glass-metric-card [class*="opacity"] {
-  color: #cbd5e1 !important;
-  opacity: 0.85 !important;
+@media (max-width: 991.98px) {
+  .app-admin-container {
+    flex-direction: column !important;
+  }
+
+  .sidebar-premium-container {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 1rem !important;
+  }
+
+  /* Contenedor principal sin el margen izquierdo del sidebar */
+  main {
+    margin-left: 0 !important;
+    padding: 1.25rem !important;
+    width: 100% !important;
+  }
+
+  /* Navegación en fila con scroll horizontal suave si no cabe */
+  .sidebar-premium-container nav,
+  .sidebar-premium-container .nav {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    gap: 0.5rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+
+  .sidebar-premium-container .custom-nav-btn,
+  .sidebar-premium-container .active-luthier-card {
+    white-space: nowrap !important;
+  }
+
+  /* Acciones destructivas (Eliminar / Cerrar caso) */
+  .btn-action-delete {
+    color: #dc2626 !important;
+    border: 1px solid rgba(220, 38, 38, 0.35) !important;
+    background-color: rgba(220, 38, 38, 0.06) !important;
+    transition: all 0.2s ease;
+  }
+
+  .btn-action-delete:hover {
+    color: #ffffff !important;
+    background-color: #dc2626 !important;
+    border-color: #dc2626 !important;
+  }
 }

@@ -1,13 +1,14 @@
-import { useState } from "react";
+import React from "react";
+import "./luthier.css";
 
 export default function Sidebar({ currentView, setView, onLogout }) {
     return (
-        <div className="d-flex flex-column flex-shrink-0 p-4 text-white sidebar-premium-container">
+        <div className="d-flex flex-column flex-shrink-0 p-4 ld-sidebar">
 
             {/* Identidad Visual Premium */}
-            <div className="d-flex align-items-center mb-4 me-md-auto text-white text-decoration-none px-2 py-2">
+            <div className="d-flex align-items-center mb-4 me-md-auto px-2 py-2">
                 <h2 className="fw-bold text-uppercase m-0 tracking-tight" style={{ fontSize: '1.5rem', letterSpacing: '-1px' }}>
-                    Luthier<span style={{ color: '#e99401' }}>Desk</span>
+                    Luthier<span style={{ color: '#d9a441' }}>Desk</span>
                 </h2>
             </div>
             
@@ -18,33 +19,33 @@ export default function Sidebar({ currentView, setView, onLogout }) {
                 <li className="nav-item">
                     <button
                         onClick={() => setView('dashboard')}
-                        className={`nav-link text-start w-100 py-2.5 px-3 custom-nav-btn ${currentView === 'dashboard' ? 'active-luthier-card' : 'text-nav-inactive'}`}
+                        className={`nav-link text-start w-100 py-2.5 px-3 ld-nav ${currentView === 'dashboard' ? 'is-active' : ''}`}
                     >
-                        Inicio / Métricas
+                        Resumen
                     </button>
                 </li>
                 <li>
                     <button
                         onClick={() => setView('inventory')}
-                        className={`nav-link text-start w-100 py-2.5 px-3 custom-nav-btn ${currentView === 'inventory' ? 'active-luthier-card' : 'text-nav-inactive'}`}
+                        className={`nav-link text-start w-100 py-2.5 px-3 ld-nav ${currentView === 'inventory' ? 'is-active' : ''}`}
                     >
-                        Inventario Guitarras
+                        Inventario
                     </button>
                 </li>
                 <li>
                     <button
                         onClick={() => setView('orders')}
-                        className={`nav-link text-start w-100 py-2.5 px-3 custom-nav-btn ${currentView === 'orders' ? 'active-luthier-card' : 'text-nav-inactive'}`}
+                        className={`nav-link text-start w-100 py-2.5 px-3 ld-nav ${currentView === 'orders' ? 'is-active' : ''}`}
                     >
-                        Órdenes de Compra
+                        Órdenes de venta
                     </button>
                 </li>
                 <li>
                     <button
                         onClick={() => setView('tickets')}
-                        className={`nav-link text-start w-100 py-2.5 px-3 custom-nav-btn ${currentView === 'tickets' ? 'active-luthier-card' : 'text-nav-inactive'}`}
+                        className={`nav-link text-start w-100 py-2.5 px-3 ld-nav ${currentView === 'tickets' ? 'is-active' : ''}`}
                     >
-                        Tickets Soporte
+                        Soporte
                     </button>
                 </li>
             </ul>
@@ -55,14 +56,14 @@ export default function Sidebar({ currentView, setView, onLogout }) {
             <div className="px-1 mb-2">
                 <button
                     onClick={onLogout}
-                    className="btn btn-sm w-100 py-2 rounded-3 fw-bold text-uppercase btn-logout-luthier"
+                    className="btn btn-sm w-100 py-2 rounded-3 ld-logout"
                     style={{ fontSize: '0.75rem', letterSpacing: '0.5px' }}
                 >
-                    Cerrar Sesión
+                    Cerrar sesión
                 </button>
             </div>
 
-            <div className="px-1 text-center text-md-start opacity-25 small" style={{ fontSize: '0.65rem', letterSpacing: '0.5px' }}>
+            <div className="px-1 text-center text-md-start small ld-version" style={{ fontSize: '0.65rem', letterSpacing: '0.5px' }}>
                 ADMIN MODE V1.0
             </div>
         </div>
